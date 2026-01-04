@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Course Registration</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      text-align: center;
+    }
+    .box {
+      background: white;
+      width: 400px;
+      margin: 100px auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    button {
+      padding: 8px 15px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Student Course Registration</h2>
+
+  <input id="name" placeholder="Student Name"><br><br>
+
+  <select id="course"></select><br><br>
+
+  <button onclick="register()">Register</button>
+
+  <p id="result"></p>
+</div>
+
+<script>
+fetch('/api/courses')
+  .then(res => res.json())
+  .then(data => {
+    const courseSelect = document.getElementById('course');
+    data.forEach(c => {
+      const option = document.createElement('option');
+      option.value = c.name;
+      option.text = c.name;
+      courseSelect.add(option);
+    });
+  });
+
+function register() {
+  const student = document.getElementById('name').value;
+  const course = document.getElementById('course').value;
+
+  fetch('/api/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ student, course })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('result').innerText = data.message;
+  });
+}
+</script>
+
+</body>
+</html>
